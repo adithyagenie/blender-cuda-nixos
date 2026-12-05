@@ -10,7 +10,7 @@ GitHub Actions builds the packages and publishes them to Cachix so you can insta
 
 | Flake output | Blender build | Cachix cache |
 | --- | --- | --- |
-| `blender-with-cuda` or `blender-with-cuda-stable` | NixOS 26.05 | `adithyagenie` |
+| `blender-with-cuda` or `blender-with-cuda-stable` | NixOS 26.11 | `adithyagenie` |
 | `blender-with-cuda-unstable` | `nixos-unstable` | `adithyagenie` |
 | [`blender_5_3`](#blender-dlss) | Blender 5.3.0 with DLSS viewport denoising | `blender-dlss` |
 
@@ -21,7 +21,7 @@ Configure the binary cache:
 ```bash
 cachix use adithyagenie
 
-# Stable (NixOS 26.05)
+# Stable (NixOS 26.11)
 nix run 'github:adithyagenie/blender-cuda-nixos#blender-with-cuda'
 
 # Unstable
