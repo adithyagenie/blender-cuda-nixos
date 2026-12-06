@@ -171,6 +171,10 @@ stdenv.mkDerivation (finalAttrs: {
     # GlfDrawTarget was removed in OpenUSD 26.11; the include is unused
     substituteInPlace source/blender/render/hydra/viewport_engine.cc \
       --replace-fail '#include <pxr/imaging/glf/drawTarget.h>' '#include <pxr/base/gf/vec4i.h>'
+
+    # CMake 4.5 rejects DEPENDS in install(CODE). Blender is built before installation.
+    substituteInPlace source/creator/CMakeLists.txt \
+      --replace-fail $'        DEPENDS blender\n' ""
   ''
   # fmt 12.2 compat fix
   + ''
