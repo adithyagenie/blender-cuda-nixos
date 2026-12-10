@@ -12,7 +12,7 @@ GitHub Actions builds the packages and publishes them to Cachix so you can insta
 | --- | --- | --- |
 | `blender-with-cuda` or `blender-with-cuda-stable` | NixOS 26.11 | `adithyagenie` |
 | `blender-with-cuda-unstable` | `nixos-unstable` | `adithyagenie` |
-| [`blender_5_3`](#blender-dlss) | Blender 5.3.0 with DLSS viewport denoising | `blender-dlss` |
+| [`blender_5_3`](#blender-dlss) | Blender 5.3.1 with DLSS viewport denoising | `blender-dlss` |
 
 ## Stable and unstable builds
 
