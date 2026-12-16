@@ -16,17 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - package: blender-with-cuda
-            cache: adithyagenie
-            cache_auth_secret: CACHIX_AUTH_TOKEN
-          - package: blender-with-cuda-unstable
-            cache: adithyagenie
-            cache_auth_secret: CACHIX_AUTH_TOKEN
-          - package: blender_5_3
-            cache: blender-dlss
-            cache_auth_secret: CACHIX_DLSS_AUTH_TOKEN
-            extra_pull_names: adithyagenie
+        package: [blender-with-cuda, blender-with-cuda-unstable]
     steps:
       - uses: actions/checkout@v7
       - uses: cachix/install-nix-action@v31
@@ -42,9 +32,8 @@ jobs:
       - name: Install Cachix
         uses: cachix/cachix-action@v17
         with:
-          name: ${{ matrix.cache }}
-          authToken: ${{ secrets[matrix.cache_auth_secret] }}
-          extraPullNames: ${{ matrix.extra_pull_names }}
+          name: adithyagenie
+          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
           skipPush: true
       - name: Build
         run: |
@@ -55,8 +44,15 @@ jobs:
             --out-link result
       - name: Publish and pin the runtime closure
         env:
-          CACHIX_AUTH_TOKEN: ${{ secrets[matrix.cache_auth_secret] }}
+          CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
         run: |
           set -euo pipefail
-          cachix push -j1 "${{ matrix.cache }}" ./result
-          cachix pin "${{ matrix.cache }}" "${{ matrix.package }}" ./result --keep-revisions 1
+          if [[ "${{ matrix.package }}" == blender-with-cuda-unstable ]]; then
+            nix-store --query --requisites ./result > "$RUNNER_TEMP/closure"
+            if grep -q -- '-dlss-source$' "$RUNNER_TEMP/closure"; then
+              echo "::error::DLSS SDK source found in the runtime closure"
+              exit 1
+            fi
+          fi
+          cachix push -j1 "adithyagenie" ./result
+          cachix pin "adithyagenie" "${{ matrix.package }}" ./result --keep-revisions 1

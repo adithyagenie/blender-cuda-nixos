@@ -5,12 +5,12 @@
 }:
 
 let
-  version = "310.9.1";
+  version = "310.9.16";
   sdk = "https://raw.githubusercontent.com/NVIDIA/DLSS/v${version}";
   feature = "libnvidia-ngx-dlssd.so.${version}";
   library = fetchurl {
     url = "${sdk}/lib/Linux_x86_64/rel/${feature}";
-    hash = "sha256-FQQ7QSmkILCdzUWgKUyxXxNdojBUYCgn9oCV+AgLBbA=";
+    hash = "sha256-pdWd4YhB8Vd5A53aVnoV3XI7pzeRX0iScf218Qn7+5Y=";
   };
   license = fetchurl {
     url = "${sdk}/LICENSE.txt";
